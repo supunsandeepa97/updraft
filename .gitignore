@@ -1,0 +1,26 @@
+# Build output
+target/
+dist/
+
+# Backups and scratch
+*.bak
+*.bak*
+*.orig
+*.tmp
+.scratch/
+
+# Logs and run records
+*.log
+runs/
+*.jsonl
+!updraft/tests/fixtures/*.jsonl
+
+# Local secrets and config
+.env
+.env.*
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

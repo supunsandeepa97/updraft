@@ -1,0 +1,13 @@
+Updraft
+Copyright (c) 2026 Updraft contributors
+
+Updraft is built on Freefall, copyright (c) 2026 Freefall contributors
+(maintained by walidboulanouar), used under the MIT licence. The Freefall
+licence text is kept in full in the LICENSE file. The parts taken from
+Freefall: the Windows client (windows/), the shared client core (core/), the
+protocol crate (protocol/) and the safety gate and command grammar
+(brain/gate, brain/lines, brain/pycompat).
+
+Third-party Rust crates are listed, with their licences, in Cargo.lock and
+their own repositories. Voice models (sherpa-onnx, Silero VAD, Piper) are not
+included in this repository. They have their own licences.

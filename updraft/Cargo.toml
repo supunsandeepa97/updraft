@@ -1,0 +1,86 @@
+[package]
+name = "updraft"
+description = "Updraft: a Windows-native screen agent on Google Gemini Live (your own API key)"
+version = "1.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "updraft"
+path = "src/main.rs"
+
+# The default build is Gemini only: no Claude CLI is searched for or started
+# and no local speech models (sherpa-onnx DLLs) are looked for. The older
+# paths stay in the source, off, so upstream changes still merge:
+# `--features claude` brings back the Claude CLI brain, `--features
+# local-voice` the local sherpa speech models.
+[features]
+default = []
+claude = []
+local-voice = []
+
+[dependencies]
+freefall-client-core.workspace = true
+freefall-lines.workspace = true
+freefall-gate.workspace = true
+serde_json.workspace = true
+freefall-windows = { path = "../windows" }
+
+# Live mode (v2): base64 for the Gemini Live wire format (already locked
+# through tungstenite, so it adds no crate).
+data-encoding = "=2.11.1"
+
+# Live mode (v2): wss:// to Gemini Live through Windows' own TLS (schannel via
+# native-tls). Not rustls/ring/aws-lc: they need a C compiler or cmake, which
+# the GNU toolchain here lacks. Windows-only so the Linux client never pulls
+# openssl.
+[target.'cfg(windows)'.dependencies]
+tungstenite = { workspace = true, features = ["native-tls"] }
+native-tls = "=0.2.18"
+
+# Same pinned version as freefall-windows (features unify); only what Updraft
+# itself calls: tray, hotkey, box, overlay, ShellExecute, token elevation,
+# ElementFromPoint for the risk floor. Real-use fixes: Ole + Shell_Common for
+# the desktop's IFolderView (icon names and places) and ShellWindows. UI v2: Direct2D, DirectWrite and WIC
+# (overlay drawing and the --ui-demo-png renders). Live mode (v2): WASAPI mic and
+# speaker (Media_Audio, Com_StructuredStorage), the API key in Windows
+# Credential Manager (Security_Credentials).
+[target.'cfg(windows)'.dependencies.windows]
+version = "=0.62.2"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_Media_Audio",
+    "Win32_Media_KernelStreaming",
+    "Win32_Media_Multimedia",
+    "Win32_Media_Speech",
+    "Win32_Security",
+    "Win32_Security_Credentials",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+# Embeds the application manifest (asInvoker, PerMonitorV2, Common Controls 6)
+# as a COFF resource; works with the GNU toolchain without windres.
+[build-dependencies]
+embed-manifest = "=1.4.0"
