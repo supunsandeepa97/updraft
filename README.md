@@ -1,10 +1,29 @@
 # Updraft
 
-Updraft is a small Windows app that helps you use your PC by voice or text. It
-can look at your screen, listen to you, and answer back. It runs from the
-system tray. The AI behind it is Google Gemini, using your own API key.
+**A free, open-source Skydive alternative for Windows 10 and 11.** Press
+Ctrl+Space and type what you want, or Ctrl+Shift+Space and say it. Updraft
+clicks, types and scrolls in your apps. It is one 5.4 MB tray app with no
+installer, and it runs on your own free Google Gemini API key.
 
-Windows 10 and 11 only.
+![Updraft pressing calculator keys from a typed request](docs/demo.gif)
+
+[Download updraft.exe](../../releases/latest) ·
+[Website](https://updraft.sandeepagroup.us.ci) ·
+[Guides](https://updraft.sandeepagroup.us.ci/guides/) ·
+[How it compares](https://updraft.sandeepagroup.us.ci/alternatives/)
+
+- It asks before it sends, deletes, pays or overwrites. Press Esc twice to stop everything.
+- Dry-run shows what it would do and changes nothing. Guide points at the control and you click it yourself. Drive uses the real mouse and keyboard.
+- It reads the Windows UI Automation tree, so it clicks by element, not by guessing pixels.
+- There is no account and no Updraft server. Your key stays in Windows Credential Manager.
+- It is AI and it can make mistakes. Try it on something low stakes first.
+
+Windows 10 and 11 only. The free Gemini tier has per-minute rate limits.
+
+Updraft is an independent project. It is not affiliated with OpenAI; Skydive
+is OpenAI's product. Skydive is the more mature tool and comes with some paid
+ChatGPT plans. Updraft is the free, open-source option that runs on your own
+Gemini key.
 
 ## Get it
 
